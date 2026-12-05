@@ -1,0 +1,1408 @@
+{
+ "key": "tech-dev-essentials",
+ "name": "Tech & Dev Essentials",
+ "description": "A carefully curated collection of 200 essential programming, computer science, software development, database, web development, and AI/ML concepts designed to help students and developers retain technical knowledge through spaced repetition.",
+ "license": "MIT",
+ "cards": [
+  {
+   "key": "tech-dev-essentials:001",
+   "front": "Variable versus constant: what is the difference?",
+   "back": "A variable is a named storage location whose value can change. A constant is a name whose value should stay fixed after it is first set.",
+   "example": "MAX_USERS = 100  # constant by convention\ncount = 0\ncount += 1",
+   "note": "Category: Programming Fundamentals | Python has no enforced constants; UPPER_CASE names are a convention. Java uses final."
+  },
+  {
+   "key": "tech-dev-essentials:002",
+   "front": "What does a data type define?",
+   "back": "The kind of values a variable can hold and which operations are valid on them, such as int, float, bool or string.",
+   "example": "age = 21\nprice = 9.99\nis_open = True\nname = \"Ana\"",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:003",
+   "front": "Implicit versus explicit type conversion?",
+   "back": "Implicit: the language converts automatically (int to float). Explicit casting: you request it with a function or cast.",
+   "example": "int(\"42\") + 1  # 43\n3 + 0.5  # 3.5, int promoted to float",
+   "note": "Category: Programming Fundamentals | Failed explicit casts raise errors, e.g. int(\"abc\") raises ValueError."
+  },
+  {
+   "key": "tech-dev-essentials:004",
+   "front": "What do the // and % operators do?",
+   "back": "// is floor division, dropping the fractional part rounding down. % is modulo, the remainder after division.",
+   "example": "17 // 5  # 3\n17 % 5   # 2\n-7 // 2  # -4",
+   "note": "Category: Programming Fundamentals | Common uses of %: even/odd checks and wrapping an index around a list."
+  },
+  {
+   "key": "tech-dev-essentials:005",
+   "front": "What is short-circuit evaluation?",
+   "back": "With and/or (&&, || in other languages), the right operand is skipped once the left already decides the result.",
+   "example": "name = user and user.name  # no error if user is None",
+   "note": "Category: Programming Fundamentals | Lets you guard checks, such as testing for null before using the value."
+  },
+  {
+   "key": "tech-dev-essentials:006",
+   "front": "How does if / elif / else pick a branch?",
+   "back": "Conditions are tested top to bottom; the first true branch runs and the rest are skipped. else runs only if none matched.",
+   "example": "if score >= 90:\n    grade = \"A\"\nelif score >= 75:\n    grade = \"B\"\nelse:\n    grade = \"C\"",
+   "note": "Category: Programming Fundamentals | Order matters: put the most specific condition first."
+  },
+  {
+   "key": "tech-dev-essentials:007",
+   "front": "When use a for loop versus a while loop?",
+   "back": "Use for when iterating a known sequence or count. Use while when repeating until a condition changes.",
+   "example": "for x in [1, 2, 3]:\n    print(x)\nn = 3\nwhile n > 0:\n    n -= 1",
+   "note": "Category: Programming Fundamentals | A while loop whose condition never becomes false is an infinite loop."
+  },
+  {
+   "key": "tech-dev-essentials:008",
+   "front": "break versus continue inside a loop?",
+   "back": "break exits the loop entirely. continue skips the rest of the current iteration and moves to the next one.",
+   "example": "for n in range(10):\n    if n == 3:\n        continue\n    if n == 6:\n        break",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:009",
+   "front": "Function parameter versus argument?",
+   "back": "A parameter is the variable named in the function definition. An argument is the actual value passed when calling it.",
+   "example": "def greet(name):  # name is a parameter\n    return \"Hi \" + name\ngreet(\"Ana\")  # \"Ana\" is an argument",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:010",
+   "front": "What makes a function pure?",
+   "back": "It returns the same output for the same inputs and causes no side effects such as changing globals or doing I/O.",
+   "example": "def add(a, b):\n    return a + b",
+   "note": "Category: Programming Fundamentals | Pure functions are easier to test, cache and reason about."
+  },
+  {
+   "key": "tech-dev-essentials:011",
+   "front": "What two parts must a recursive function have?",
+   "back": "A base case that stops the recursion, and a recursive case that moves the input closer to that base case.",
+   "example": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:012",
+   "front": "Local scope versus global scope?",
+   "back": "A local variable exists only inside the function that defines it. A global variable is defined at module level and visible everywhere.",
+   "example": "x = 10\ndef f():\n    x = 5  # new local; global x unchanged",
+   "note": "Category: Programming Fundamentals | Assigning inside a function creates a local unless declared global (Python)."
+  },
+  {
+   "key": "tech-dev-essentials:013",
+   "front": "What is an exception in programming?",
+   "back": "A runtime event that disrupts normal flow. It can be caught and handled instead of crashing the program.",
+   "example": "try:\n    int(\"abc\")\nexcept ValueError:\n    print(\"not a number\")",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:014",
+   "front": "Compiled versus interpreted language execution?",
+   "back": "A compiler translates the whole program to machine code or bytecode before running. An interpreter executes the source step by step.",
+   "example": null,
+   "note": "Category: Programming Fundamentals | C and Go compile to machine code. Python compiles to bytecode, then interprets it. Java compiles to bytecode run by the JVM."
+  },
+  {
+   "key": "tech-dev-essentials:015",
+   "front": "Compile-time error versus runtime error?",
+   "back": "Compile-time errors (syntax, type mismatches) are caught before the program runs. Runtime errors appear during execution.",
+   "example": "1 / 0  # ZeroDivisionError at runtime",
+   "note": "Category: Programming Fundamentals | Logic errors are neither: the program runs but gives wrong results."
+  },
+  {
+   "key": "tech-dev-essentials:016",
+   "front": "What does a debugger breakpoint do?",
+   "back": "It pauses execution at a chosen line so you can inspect variables and step through code one line at a time.",
+   "example": "breakpoint()  # opens the pdb debugger (Python 3.7+)",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:017",
+   "front": "Stack memory versus heap memory?",
+   "back": "The stack holds function calls and local variables, allocated automatically. The heap holds dynamically created objects that outlive a single call.",
+   "example": null,
+   "note": "Category: Programming Fundamentals | Too-deep recursion exhausts the stack. Heap objects must be freed manually (C) or by a garbage collector."
+  },
+  {
+   "key": "tech-dev-essentials:018",
+   "front": "What does a garbage collector do?",
+   "back": "It automatically reclaims memory of objects that are no longer reachable, so the programmer need not free memory manually.",
+   "example": "import gc\ngc.collect()",
+   "note": "Category: Programming Fundamentals | Python uses reference counting plus a cycle detector. Java uses generational tracing collectors."
+  },
+  {
+   "key": "tech-dev-essentials:019",
+   "front": "Pass by value versus pass by reference?",
+   "back": "By value: the function gets a copy. By reference: it gets access to the original. Python and Java pass object references by value.",
+   "example": "def add_item(lst):\n    lst.append(1)  # caller's list changes\n    lst = []  # rebinding does not affect caller",
+   "note": "Category: Programming Fundamentals | Mutating a passed object is visible to the caller; reassigning the parameter is not."
+  },
+  {
+   "key": "tech-dev-essentials:020",
+   "front": "Time complexity of one loop versus nested loops?",
+   "back": "One loop over n items is O(n). A loop nested inside another over the same n items is O(n squared).",
+   "example": "for i in range(n):\n    for j in range(n):\n        pass  # n * n steps",
+   "note": "Category: Programming Fundamentals"
+  },
+  {
+   "key": "tech-dev-essentials:021",
+   "front": "Python list versus tuple?",
+   "back": "Lists are mutable and written with []. Tuples are immutable and written with (), so they can be dictionary keys.",
+   "example": "t = (1, 2)\nt[0] = 9  # TypeError",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:022",
+   "front": "What is a Python set?",
+   "back": "An unordered collection of unique, hashable items with fast membership tests and set operations.",
+   "example": "s = {1, 2, 2, 3}  # {1, 2, 3}\ns & {2, 3, 9}  # {2, 3}",
+   "note": "Category: Python Programming | Empty set is set(); {} creates an empty dict."
+  },
+  {
+   "key": "tech-dev-essentials:023",
+   "front": "How do you read a dict key safely?",
+   "back": "Use dict.get(key, default), which returns the default instead of raising KeyError when the key is missing.",
+   "example": "scores = {\"ana\": 90}\nscores.get(\"bob\", 0)  # 0",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:024",
+   "front": "What is the list comprehension syntax?",
+   "back": "[expression for item in iterable if condition] builds a new list in one readable expression.",
+   "example": "squares = [n * n for n in range(5) if n % 2 == 0]  # [0, 4, 16]",
+   "note": "Category: Python Programming | Dict and set comprehensions use the same pattern with {}."
+  },
+  {
+   "key": "tech-dev-essentials:025",
+   "front": "What is a Python lambda?",
+   "back": "An anonymous single-expression function written inline with the lambda keyword.",
+   "example": "pairs = [(1, \"b\"), (2, \"a\")]\npairs.sort(key=lambda p: p[1])",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:026",
+   "front": "What does a Python decorator do?",
+   "back": "It wraps a function to add behavior without editing it. The @name syntax is shorthand for func = decorator(func).",
+   "example": "def log(fn):\n    def wrapper(*args, **kwargs):\n        print(\"calling\", fn.__name__)\n        return fn(*args, **kwargs)\n    return wrapper\n\n@log\ndef hi():\n    pass",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:027",
+   "front": "What is a Python generator?",
+   "back": "A function using yield that produces values lazily, one at a time, keeping its state between calls.",
+   "example": "def count_up(n):\n    for i in range(n):\n        yield i\n\nlist(count_up(3))  # [0, 1, 2]",
+   "note": "Category: Python Programming | Memory-friendly for large or infinite sequences."
+  },
+  {
+   "key": "tech-dev-essentials:028",
+   "front": "What is the Python iterator protocol?",
+   "back": "An iterator implements __iter__ and __next__. next() returns each item and raises StopIteration when finished.",
+   "example": "it = iter([1, 2])\nnext(it)  # 1\nnext(it)  # 2\nnext(it)  # StopIteration",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:029",
+   "front": "What is the slicing syntax in Python?",
+   "back": "seq[start:stop:step] takes items from start up to but not including stop. Negative indices count from the end.",
+   "example": "nums = [0, 1, 2, 3, 4]\nnums[1:4]  # [1, 2, 3]\nnums[::-1]  # reversed",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:030",
+   "front": "What do *args and **kwargs capture?",
+   "back": "*args collects extra positional arguments into a tuple. **kwargs collects extra keyword arguments into a dict.",
+   "example": "def f(*args, **kwargs):\n    print(args, kwargs)\n\nf(1, 2, x=3)  # (1, 2) {'x': 3}",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:031",
+   "front": "What is the order of try/except/else/finally?",
+   "back": "except runs on an error, else runs only if no error occurred, and finally always runs.",
+   "example": "try:\n    n = int(\"5\")\nexcept ValueError:\n    n = 0\nelse:\n    print(\"parsed\")\nfinally:\n    print(\"done\")",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:032",
+   "front": "Python module versus package?",
+   "back": "A module is a single .py file. A package is a directory of modules that you import with dotted names.",
+   "example": "import json  # module\nimport xml.etree.ElementTree as ET  # package xml",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:033",
+   "front": "Why use a Python virtual environment?",
+   "back": "It isolates a project's packages and versions from other projects and from the system Python.",
+   "example": "python -m venv .venv\nsource .venv/bin/activate\npip install requests",
+   "note": "Category: Python Programming | On Windows activate with .venv\\Scripts\\activate."
+  },
+  {
+   "key": "tech-dev-essentials:034",
+   "front": "What is self in a Python class?",
+   "back": "The first parameter of an instance method. It refers to the object the method was called on and is passed automatically.",
+   "example": "class Dog:\n    def bark(self):\n        return self.name + \" says woof\"",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:035",
+   "front": "What does __init__ do in Python?",
+   "back": "It initializes a new instance, setting up its attributes right after the object is created.",
+   "example": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(1, 2)",
+   "note": "Category: Python Programming | It is an initializer, not the constructor: __new__ creates the object."
+  },
+  {
+   "key": "tech-dev-essentials:036",
+   "front": "What does the with statement guarantee?",
+   "back": "A context manager's setup and cleanup run reliably, even if an exception occurs, via __enter__ and __exit__.",
+   "example": "with open(\"notes.txt\") as f:\n    data = f.read()  # file closed automatically",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:037",
+   "front": "What does enumerate() give you?",
+   "back": "An iterator of (index, item) pairs, so you get the position without manual counters.",
+   "example": "for i, ch in enumerate(\"ab\", start=1):\n    print(i, ch)  # 1 a, 2 b",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:038",
+   "front": "What does zip() do?",
+   "back": "It pairs items from several iterables position by position and stops at the shortest one.",
+   "example": "names = [\"a\", \"b\"]\nages = [20, 30]\nlist(zip(names, ages))  # [('a', 20), ('b', 30)]",
+   "note": "Category: Python Programming"
+  },
+  {
+   "key": "tech-dev-essentials:039",
+   "front": "Why avoid mutable default arguments in Python?",
+   "back": "Defaults are evaluated once at definition time, so a default list or dict is shared by every call.",
+   "example": "def add(x, bag=None):\n    if bag is None:\n        bag = []\n    bag.append(x)\n    return bag",
+   "note": "Category: Python Programming | Bug pattern: def add(x, bag=[]) keeps accumulating across calls."
+  },
+  {
+   "key": "tech-dev-essentials:040",
+   "front": "Python == versus is?",
+   "back": "== compares values for equality. is checks whether two names refer to the same object in memory.",
+   "example": "a = [1]\nb = [1]\na == b  # True\na is b  # False",
+   "note": "Category: Python Programming | Use is for None checks: if x is None."
+  },
+  {
+   "key": "tech-dev-essentials:041",
+   "front": "What does the JVM do?",
+   "back": "The Java Virtual Machine executes compiled bytecode, which makes Java programs platform independent.",
+   "example": "javac Hello.java  # produces Hello.class bytecode\njava Hello  # the JVM runs it",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:042",
+   "front": "JDK versus JRE versus JVM?",
+   "back": "JVM runs bytecode. JRE is the JVM plus core libraries. JDK is the JRE plus developer tools such as javac.",
+   "example": null,
+   "note": "Category: Java Programming | You need the JDK to compile code; running only needs a runtime."
+  },
+  {
+   "key": "tech-dev-essentials:043",
+   "front": "Class versus object in Java?",
+   "back": "A class is a blueprint defining fields and methods. An object is an instance created from it with new.",
+   "example": "class Car {}\nCar c = new Car();",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:044",
+   "front": "What is a Java constructor?",
+   "back": "A special method with the class name and no return type, called on new to initialize the object.",
+   "example": "class Car {\n    String model;\n    Car(String model) { this.model = model; }\n}",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:045",
+   "front": "How does inheritance work in Java?",
+   "back": "A subclass uses extends to inherit fields and methods from one superclass. Java has no multiple class inheritance.",
+   "example": "class Animal {}\nclass Dog extends Animal {}",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:046",
+   "front": "What is a Java interface?",
+   "back": "A contract of method signatures that a class implements. A class can implement many interfaces.",
+   "example": "interface Flyer { void fly(); }\nclass Bird implements Flyer {\n    public void fly() {}\n}",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:047",
+   "front": "Abstract class versus interface in Java?",
+   "back": "An abstract class can hold state, constructors and partial implementation but is single-inherited. Interfaces describe capabilities and can be combined.",
+   "example": "abstract class Shape {\n    abstract double area();\n}",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:048",
+   "front": "Java method overloading?",
+   "back": "Several methods share a name but differ in parameter lists. The compiler picks one at compile time.",
+   "example": "int add(int a, int b) { return a + b; }\ndouble add(double a, double b) { return a + b; }",
+   "note": "Category: Java Programming | Changing only the return type is not overloading."
+  },
+  {
+   "key": "tech-dev-essentials:049",
+   "front": "Java method overriding?",
+   "back": "A subclass redefines an inherited method with the same signature. The JVM picks the version at runtime.",
+   "example": "@Override\npublic String toString() { return \"Car\"; }",
+   "note": "Category: Java Programming | Use @Override so the compiler catches signature mistakes."
+  },
+  {
+   "key": "tech-dev-essentials:050",
+   "front": "What does static mean in Java?",
+   "back": "A static member belongs to the class itself, shared by all instances, and can be used without creating an object.",
+   "example": "class Counter {\n    static int total = 0;\n    Counter() { total++; }\n}",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:051",
+   "front": "What does final mean in Java?",
+   "back": "A final variable cannot be reassigned, a final method cannot be overridden and a final class cannot be extended.",
+   "example": "final int MAX = 10;",
+   "note": "Category: Java Programming | A final reference can still point to a mutable object."
+  },
+  {
+   "key": "tech-dev-essentials:052",
+   "front": "Checked versus unchecked exceptions in Java?",
+   "back": "Checked exceptions (IOException) must be caught or declared with throws. Unchecked ones extend RuntimeException and need not be.",
+   "example": "void read() throws IOException { }",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:053",
+   "front": "What does try-with-resources do?",
+   "back": "It automatically closes resources implementing AutoCloseable when the block ends, even after an exception.",
+   "example": "try (Scanner sc = new Scanner(System.in)) {\n    int n = sc.nextInt();\n}",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:054",
+   "front": "List, Set and Map in Java collections?",
+   "back": "List keeps ordered items with duplicates. Set holds unique items. Map stores key-value pairs with unique keys.",
+   "example": "List<String> a = new ArrayList<>();\nSet<Integer> s = new HashSet<>();\nMap<String, Integer> m = new HashMap<>();",
+   "note": "Category: Java Programming | ArrayList, HashSet and HashMap are the usual default implementations."
+  },
+  {
+   "key": "tech-dev-essentials:055",
+   "front": "Java == versus equals() on Strings?",
+   "back": "== compares object references. equals() compares the text content, so use it for String comparisons.",
+   "example": "String a = new String(\"hi\");\nString b = new String(\"hi\");\nboolean same = (a == b);  // false\nboolean equal = a.equals(b);  // true",
+   "note": "Category: Java Programming"
+  },
+  {
+   "key": "tech-dev-essentials:056",
+   "front": "What does Big-O notation describe?",
+   "back": "An upper bound on how running time or memory grows as input size n grows, ignoring constants and lower-order terms.",
+   "example": "O(n^2 + n) simplifies to O(n^2)",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:057",
+   "front": "Time complexity versus space complexity?",
+   "back": "Time complexity counts how the number of steps grows with input size. Space complexity counts the extra memory used.",
+   "example": "a.reverse()  # O(1) extra space\nb = a[::-1]  # O(n) extra space",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:058",
+   "front": "Array operation costs: access, insert, delete?",
+   "back": "Index access is O(1). Inserting or deleting in the middle is O(n) because elements shift. Appending is amortized O(1).",
+   "example": "arr = [1, 2, 3, 4]\narr[3]  # O(1)\narr.insert(0, 9)  # O(n)",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:059",
+   "front": "Linked list versus array trade-off?",
+   "back": "A linked list inserts or deletes at a known node in O(1) but needs O(n) to reach an index. Arrays give O(1) index access.",
+   "example": "class Node:\n    def __init__(self, val):\n        self.val = val\n        self.next = None",
+   "note": "Category: Data Structures & Algorithms | Each node also pays for a pointer."
+  },
+  {
+   "key": "tech-dev-essentials:060",
+   "front": "What is a stack and its main use?",
+   "back": "A last-in, first-out structure with O(1) push and pop. Used for undo, call stacks and bracket matching.",
+   "example": "stack = []\nstack.append(1)\nstack.pop()  # 1",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:061",
+   "front": "What is a queue in data structures?",
+   "back": "A first-in, first-out structure. Items are added at the back and removed from the front. BFS and task scheduling use it.",
+   "example": "from collections import deque\nq = deque()\nq.append(1)\nq.popleft()  # 1",
+   "note": "Category: Data Structures & Algorithms | list.pop(0) is O(n); deque.popleft() is O(1)."
+  },
+  {
+   "key": "tech-dev-essentials:062",
+   "front": "How does a hash map store and find keys?",
+   "back": "A hash function maps each key to a bucket index, giving average O(1) insert, lookup and delete.",
+   "example": "seen = {}\nseen[\"apple\"] = 3\nseen[\"apple\"]  # 3",
+   "note": "Category: Data Structures & Algorithms | Worst case is O(n) when many keys collide."
+  },
+  {
+   "key": "tech-dev-essentials:063",
+   "front": "What is a hash set used for?",
+   "back": "Storing unique elements with average O(1) add and membership checks. Good for duplicate detection.",
+   "example": "seen = set()\nseen.add(3)\n3 in seen  # True",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:064",
+   "front": "What is a hash collision and how is it handled?",
+   "back": "Two keys hash to the same bucket. Chaining stores colliding items in a list. Open addressing probes for another free slot.",
+   "example": null,
+   "note": "Category: Data Structures & Algorithms | A good hash function and resizing keep collisions rare."
+  },
+  {
+   "key": "tech-dev-essentials:065",
+   "front": "What is a binary tree?",
+   "back": "A hierarchy where each node has at most two children, called left and right. A node with no children is a leaf.",
+   "example": "class TreeNode:\n    def __init__(self, val):\n        self.val = val\n        self.left = None\n        self.right = None",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:066",
+   "front": "What property defines a binary search tree?",
+   "back": "For every node, all values in the left subtree are smaller and all in the right subtree are larger.",
+   "example": null,
+   "note": "Category: Data Structures & Algorithms | Search is O(log n) if balanced, O(n) if it degenerates into a chain. Inorder traversal is sorted."
+  },
+  {
+   "key": "tech-dev-essentials:067",
+   "front": "Inorder, preorder and postorder traversal order?",
+   "back": "Inorder: left, node, right. Preorder: node, left, right. Postorder: left, right, node.",
+   "example": "def inorder(n):\n    if n:\n        inorder(n.left)\n        print(n.val)\n        inorder(n.right)",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:068",
+   "front": "What is a heap or priority queue?",
+   "back": "A complete binary tree where each parent is no larger than its children (min-heap). Peek is O(1); push and pop are O(log n).",
+   "example": "import heapq\nh = []\nheapq.heappush(h, 5)\nheapq.heappush(h, 2)\nheapq.heappop(h)  # 2",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:069",
+   "front": "Adjacency list versus adjacency matrix?",
+   "back": "A list stores each vertex's neighbors in O(V+E) space. A matrix uses a V by V grid, O(V squared), with O(1) edge checks.",
+   "example": "graph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\"], \"C\": [\"A\"]}",
+   "note": "Category: Data Structures & Algorithms | Lists suit sparse graphs; matrices suit dense ones."
+  },
+  {
+   "key": "tech-dev-essentials:070",
+   "front": "How does breadth-first search work?",
+   "back": "BFS visits nodes level by level using a queue. It finds shortest paths in unweighted graphs in O(V+E).",
+   "example": "from collections import deque\ndef bfs(g, s):\n    seen, q = {s}, deque([s])\n    while q:\n        u = q.popleft()\n        for v in g[u]:\n            if v not in seen:\n                seen.add(v)\n                q.append(v)",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:071",
+   "front": "How does depth-first search work?",
+   "back": "DFS follows one path as deep as possible before backtracking, using recursion or a stack. Time is O(V+E).",
+   "example": "def dfs(g, u, seen):\n    seen.add(u)\n    for v in g[u]:\n        if v not in seen:\n            dfs(g, v, seen)",
+   "note": "Category: Data Structures & Algorithms | Useful for cycle detection, topological sort and connected components."
+  },
+  {
+   "key": "tech-dev-essentials:072",
+   "front": "How does binary search work?",
+   "back": "On sorted data, compare with the middle element and discard half the range each step, giving O(log n).",
+   "example": "def bsearch(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == t:\n            return mid\n        if a[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:073",
+   "front": "When is linear search appropriate?",
+   "back": "When data is unsorted or small. It checks each item in order, taking O(n) time.",
+   "example": "a = [4, 2, 7]\na.index(7)  # 2; raises ValueError if absent",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:074",
+   "front": "Merge sort versus quicksort complexity?",
+   "back": "Merge sort is always O(n log n), stable, but needs O(n) extra space. Quicksort averages O(n log n), worst case O(n squared), in place.",
+   "example": "sorted([3, 1, 2])  # Timsort, O(n log n), stable",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:075",
+   "front": "What causes a stack overflow in recursion?",
+   "back": "Missing or unreachable base case, or recursion too deep, so the call stack runs out of space.",
+   "example": "def f(n):\n    return f(n + 1)  # no base case: RecursionError",
+   "note": "Category: Data Structures & Algorithms | Python's default limit is about 1000 frames."
+  },
+  {
+   "key": "tech-dev-essentials:076",
+   "front": "What is dynamic programming?",
+   "back": "Solving overlapping subproblems once and reusing stored results through memoization (top-down) or tabulation (bottom-up).",
+   "example": "from functools import lru_cache\n\n@lru_cache(None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:077",
+   "front": "What is a greedy algorithm?",
+   "back": "It picks the locally best choice at each step. It is correct only when local choices lead to a global optimum.",
+   "example": "intervals.sort(key=lambda x: x[1])  # earliest finish first",
+   "note": "Category: Data Structures & Algorithms | Interval scheduling works; greedy coin change fails for some coin sets."
+  },
+  {
+   "key": "tech-dev-essentials:078",
+   "front": "What is the sliding window technique?",
+   "back": "Maintain a moving window over a contiguous range, updating it incrementally, so subarray problems take O(n) instead of O(n*k).",
+   "example": "s = sum(a[:k])\nbest = s\nfor i in range(k, len(a)):\n    s += a[i] - a[i - k]\n    best = max(best, s)",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:079",
+   "front": "What is the two pointers technique?",
+   "back": "Two indices move through data, often from both ends of a sorted array, replacing a nested loop with one O(n) pass.",
+   "example": "l, r = 0, len(a) - 1\nwhile l < r:\n    s = a[l] + a[r]\n    if s == target:\n        break\n    if s < target:\n        l += 1\n    else:\n        r -= 1",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:080",
+   "front": "Time of x in list versus x in set?",
+   "back": "Membership in a list is O(n) because it scans. In a set or dict it is O(1) on average.",
+   "example": "3 in [1, 2, 3]  # O(n)\n3 in {1, 2, 3}  # O(1) average",
+   "note": "Category: Data Structures & Algorithms"
+  },
+  {
+   "key": "tech-dev-essentials:081",
+   "front": "What is a primary key?",
+   "back": "A column or set of columns that uniquely identifies each row. It must be unique and not NULL, and a table has one.",
+   "example": "CREATE TABLE books (\n  isbn TEXT PRIMARY KEY,\n  title TEXT\n);",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:082",
+   "front": "What is a foreign key?",
+   "back": "A column referencing another table's primary key, enforcing referential integrity between related rows.",
+   "example": "CREATE TABLE enrollments (\n  student_id INTEGER REFERENCES students(id)\n);",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:083",
+   "front": "Candidate key versus primary key?",
+   "back": "A candidate key is any minimal column set that can uniquely identify rows. One is chosen as the primary key; the rest are alternate keys.",
+   "example": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT UNIQUE NOT NULL\n);",
+   "note": "Category: DBMS & SQL | Here id and email are both candidate keys."
+  },
+  {
+   "key": "tech-dev-essentials:084",
+   "front": "What is database normalization?",
+   "back": "Organizing data into related tables to reduce redundancy and prevent update, insert and delete anomalies.",
+   "example": null,
+   "note": "Category: DBMS & SQL | The trade-off is more joins; some systems denormalize for read speed."
+  },
+  {
+   "key": "tech-dev-essentials:085",
+   "front": "What does First Normal Form require?",
+   "back": "Every column holds atomic (single) values, with no repeating groups or lists in one cell.",
+   "example": "phones = '111, 222'  -- violates 1NF; use one row per phone",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:086",
+   "front": "What does Second Normal Form require?",
+   "back": "1NF plus no partial dependency: every non-key column depends on the whole composite key, not just part of it.",
+   "example": "(order_id, product_id, product_name): product_name depends only on product_id",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:087",
+   "front": "What does Third Normal Form require?",
+   "back": "2NF plus no transitive dependency: non-key columns depend only on the key, not on other non-key columns.",
+   "example": "student(id, dept_id, dept_name): dept_name depends on dept_id, so move it out",
+   "note": "Category: DBMS & SQL | Memory aid: the key, the whole key, and nothing but the key."
+  },
+  {
+   "key": "tech-dev-essentials:088",
+   "front": "What do the ACID properties guarantee?",
+   "back": "Atomicity: all or nothing. Consistency: rules stay valid. Isolation: concurrent transactions do not interfere. Durability: committed data survives crashes.",
+   "example": null,
+   "note": "Category: DBMS & SQL | These are the guarantees of reliable transactions."
+  },
+  {
+   "key": "tech-dev-essentials:089",
+   "front": "What is a database transaction?",
+   "back": "A group of operations treated as one unit: either all succeed and are committed, or all are undone by rollback.",
+   "example": "BEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nCOMMIT;",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:090",
+   "front": "What does a database index do?",
+   "back": "A separate structure, usually a B-tree, that speeds up lookups at the cost of extra storage and slower writes.",
+   "example": "CREATE INDEX idx_students_email ON students(email);",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:091",
+   "front": "INNER JOIN versus LEFT JOIN?",
+   "back": "INNER JOIN returns only rows matching in both tables. LEFT JOIN keeps every left row, filling NULL where no match exists.",
+   "example": "SELECT s.name, d.name\nFROM students s\nLEFT JOIN departments d ON s.dept_id = d.id;",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:092",
+   "front": "What does GROUP BY do?",
+   "back": "It groups rows sharing the same values so aggregate functions like COUNT or AVG are computed per group.",
+   "example": "SELECT dept_id, COUNT(*)\nFROM students\nGROUP BY dept_id;",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:093",
+   "front": "WHERE versus HAVING in SQL?",
+   "back": "WHERE filters individual rows before grouping. HAVING filters groups after aggregation.",
+   "example": "SELECT dept_id, AVG(marks)\nFROM students\nGROUP BY dept_id\nHAVING AVG(marks) > 60;",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:094",
+   "front": "What is a SQL subquery?",
+   "back": "A query nested inside another, used to supply a value, a list or a table to the outer query.",
+   "example": "SELECT name FROM students\nWHERE marks > (SELECT AVG(marks) FROM students);",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:095",
+   "front": "What is a database view?",
+   "back": "A saved query presented as a virtual table. A standard view stores no data of its own.",
+   "example": "CREATE VIEW top_students AS\nSELECT * FROM students WHERE marks > 90;",
+   "note": "Category: DBMS & SQL | Materialized views do store the result."
+  },
+  {
+   "key": "tech-dev-essentials:096",
+   "front": "Name the common SQL constraints.",
+   "back": "NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK and DEFAULT. They enforce data integrity inside the database.",
+   "example": "CREATE TABLE members (\n  id INTEGER PRIMARY KEY,\n  age INTEGER CHECK (age >= 0),\n  status TEXT DEFAULT 'active'\n);",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:097",
+   "front": "How are many-to-many relationships modeled?",
+   "back": "With a junction (join) table holding foreign keys to both tables, often as a composite primary key.",
+   "example": "CREATE TABLE course_enrollments (\n  student_id INTEGER REFERENCES students(id),\n  course_id INTEGER,\n  PRIMARY KEY (student_id, course_id)\n);",
+   "note": "Category: DBMS & SQL | One-to-many uses a foreign key on the many side."
+  },
+  {
+   "key": "tech-dev-essentials:098",
+   "front": "What is SQL injection and its main defense?",
+   "back": "Attacker input is executed as SQL because queries are built by string concatenation. Use parameterized queries instead.",
+   "example": "cur.execute(\"SELECT * FROM users WHERE id = ?\", (uid,))",
+   "note": "Category: DBMS & SQL"
+  },
+  {
+   "key": "tech-dev-essentials:099",
+   "front": "NoSQL versus relational databases?",
+   "back": "Relational databases use tables, fixed schemas, SQL and joins. NoSQL stores (document, key-value, graph) favor flexible schemas and horizontal scaling.",
+   "example": "{\"name\": \"Ana\", \"tags\": [\"dev\", \"ml\"]}",
+   "note": "Category: DBMS & SQL | Example is a document-store record, as in MongoDB."
+  },
+  {
+   "key": "tech-dev-essentials:100",
+   "front": "DELETE versus DROP in SQL?",
+   "back": "DELETE removes rows, optionally filtered by WHERE. DROP TABLE removes the table itself. TRUNCATE empties all rows quickly.",
+   "example": "DELETE FROM orders WHERE status = 'cancelled';\nDROP TABLE orders;",
+   "note": "Category: DBMS & SQL | Back up before DROP or an unfiltered DELETE."
+  },
+  {
+   "key": "tech-dev-essentials:101",
+   "front": "Process versus program?",
+   "back": "A program is passive code on disk. A process is a running instance with its own memory space, state and resources.",
+   "example": "ps aux | grep python",
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:102",
+   "front": "Thread versus process?",
+   "back": "Threads within a process share its memory and resources and are cheaper to create. Processes are isolated from each other.",
+   "example": "import threading\nt = threading.Thread(target=print, args=(\"hi\",))\nt.start()",
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:103",
+   "front": "What is a context switch?",
+   "back": "The OS saves the running task's state and loads another's so the CPU can switch between them. It is pure overhead.",
+   "example": null,
+   "note": "Category: Operating Systems | State is kept in the process control block (PCB)."
+  },
+  {
+   "key": "tech-dev-essentials:104",
+   "front": "How does Round Robin scheduling work?",
+   "back": "Each process gets the CPU for a fixed time quantum, then goes to the back of the queue. It is fair and responsive.",
+   "example": null,
+   "note": "Category: Operating Systems | Other algorithms: FCFS, shortest job first, priority scheduling."
+  },
+  {
+   "key": "tech-dev-essentials:105",
+   "front": "What are the four conditions for deadlock?",
+   "back": "Mutual exclusion, hold and wait, no preemption and circular wait. All four must hold at once.",
+   "example": null,
+   "note": "Category: Operating Systems | Breaking any one condition prevents deadlock."
+  },
+  {
+   "key": "tech-dev-essentials:106",
+   "front": "What is a semaphore?",
+   "back": "An integer synchronization variable with atomic wait (P) and signal (V) operations. A counting semaphore limits concurrent access.",
+   "example": "import threading\nsem = threading.Semaphore(3)\nwith sem:\n    pass  # at most 3 threads in here",
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:107",
+   "front": "Mutex versus semaphore?",
+   "back": "A mutex is a lock owned by one thread for mutual exclusion. A semaphore is a signaling counter with no owner.",
+   "example": "import threading\nlock = threading.Lock()\nwith lock:\n    pass  # critical section",
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:108",
+   "front": "What is virtual memory?",
+   "back": "Each process gets its own large address space, mapped to physical RAM and disk swap, so programs can exceed available RAM.",
+   "example": null,
+   "note": "Category: Operating Systems | Also provides isolation between processes."
+  },
+  {
+   "key": "tech-dev-essentials:109",
+   "front": "What is paging in memory management?",
+   "back": "Memory is split into fixed-size pages and frames. A page table maps virtual pages to physical frames.",
+   "example": null,
+   "note": "Category: Operating Systems | A page fault happens when the needed page is not in RAM. Paging avoids external fragmentation."
+  },
+  {
+   "key": "tech-dev-essentials:110",
+   "front": "Paging versus segmentation?",
+   "back": "Paging uses fixed-size blocks invisible to the program. Segmentation uses variable-size logical units like code, stack and heap.",
+   "example": null,
+   "note": "Category: Operating Systems | Segmentation can cause external fragmentation."
+  },
+  {
+   "key": "tech-dev-essentials:111",
+   "front": "What is a system call?",
+   "back": "The controlled way a user program requests a kernel service, such as file I/O, process creation or networking.",
+   "example": "import os\nfd = os.open(\"a.txt\", os.O_RDONLY)  # wraps the open syscall",
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:112",
+   "front": "What is the kernel?",
+   "back": "The core of the OS with full hardware access. It manages processes, memory, devices and file systems.",
+   "example": null,
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:113",
+   "front": "User mode versus kernel mode?",
+   "back": "Kernel mode can run privileged instructions and access hardware. User mode is restricted, and programs enter the kernel through system calls.",
+   "example": null,
+   "note": "Category: Operating Systems | This separation stops buggy apps from crashing the whole system."
+  },
+  {
+   "key": "tech-dev-essentials:114",
+   "front": "What is a race condition?",
+   "back": "A bug where the outcome depends on the timing of threads accessing shared data without proper synchronization.",
+   "example": "# two threads both run:\ncounter += 1  # read, add, write is not atomic",
+   "note": "Category: Operating Systems"
+  },
+  {
+   "key": "tech-dev-essentials:115",
+   "front": "What is a critical section?",
+   "back": "Code that touches shared resources and must run in one thread at a time, protected by mutual exclusion.",
+   "example": null,
+   "note": "Category: Operating Systems | Good solutions provide mutual exclusion, progress and bounded waiting."
+  },
+  {
+   "key": "tech-dev-essentials:116",
+   "front": "What are the seven OSI model layers?",
+   "back": "From bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+   "example": null,
+   "note": "Category: Computer Networks | Mnemonic: Please Do Not Throw Sausage Pizza Away."
+  },
+  {
+   "key": "tech-dev-essentials:117",
+   "front": "What are the TCP/IP model layers?",
+   "back": "Four layers: Link, Internet, Transport and Application. They roughly merge the OSI layers.",
+   "example": null,
+   "note": "Category: Computer Networks | HTTP is Application, TCP is Transport, IP is Internet."
+  },
+  {
+   "key": "tech-dev-essentials:118",
+   "front": "What is an IP address?",
+   "back": "A logical address identifying a device on a network. IPv4 uses 32 bits and IPv6 uses 128 bits.",
+   "example": "192.168.1.10",
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:119",
+   "front": "MAC address versus IP address?",
+   "back": "A MAC address is a 48-bit hardware address on the network card, used on the local link. An IP address is logical and used for routing.",
+   "example": "00:1A:2B:3C:4D:5E",
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:120",
+   "front": "What does DNS do?",
+   "back": "It translates human-readable domain names into IP addresses.",
+   "example": "nslookup example.com",
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:121",
+   "front": "What does DHCP do?",
+   "back": "It automatically assigns an IP address, subnet mask, gateway and DNS server to devices joining a network.",
+   "example": null,
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:122",
+   "front": "HTTP versus HTTPS?",
+   "back": "HTTPS is HTTP over TLS, adding encryption, server authentication and integrity. HTTP uses port 80, HTTPS port 443.",
+   "example": null,
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:123",
+   "front": "What are the key traits of TCP?",
+   "back": "Connection-oriented and reliable: ordered delivery, retransmission of lost data, flow control and congestion control.",
+   "example": null,
+   "note": "Category: Computer Networks | Used by web, email and SSH."
+  },
+  {
+   "key": "tech-dev-essentials:124",
+   "front": "What are the key traits of UDP?",
+   "back": "Connectionless with no delivery or ordering guarantee but low overhead and latency.",
+   "example": null,
+   "note": "Category: Computer Networks | Used by DNS queries, video calls and games."
+  },
+  {
+   "key": "tech-dev-essentials:125",
+   "front": "What is a network port?",
+   "back": "A 16-bit number (0-65535) identifying which process or service on a host receives the traffic.",
+   "example": "80 HTTP, 443 HTTPS, 22 SSH, 53 DNS",
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:126",
+   "front": "What is a socket?",
+   "back": "One endpoint of a two-way connection, identified by IP address, port and protocol.",
+   "example": "import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.connect((\"example.com\", 80))",
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:127",
+   "front": "What does routing do?",
+   "back": "Routers forward packets between networks, choosing the next hop from a routing table.",
+   "example": null,
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:128",
+   "front": "What is subnetting and CIDR notation?",
+   "back": "Splitting a network into smaller subnets. /24 means the first 24 bits are the network part, leaving 256 addresses (254 usable hosts).",
+   "example": "192.168.1.0/24  # mask 255.255.255.0",
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:129",
+   "front": "What is the TCP three-way handshake?",
+   "back": "Client sends SYN, server replies SYN-ACK, client sends ACK. Then the connection is established.",
+   "example": null,
+   "note": "Category: Computer Networks"
+  },
+  {
+   "key": "tech-dev-essentials:130",
+   "front": "What does NAT do?",
+   "back": "Network Address Translation maps private IP addresses to a public one, letting many devices share a single public address.",
+   "example": null,
+   "note": "Category: Computer Networks | Home routers use NAT."
+  },
+  {
+   "key": "tech-dev-essentials:131",
+   "front": "What is HTML?",
+   "back": "The markup language that defines a web page's structure and content using elements and tags.",
+   "example": "<h1>Title</h1>\n<p>Hello</p>",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:132",
+   "front": "What is CSS used for?",
+   "back": "Stylesheet language that controls how HTML looks: colors, fonts, spacing and layout.",
+   "example": "p {\n  color: navy;\n  margin: 8px;\n}",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:133",
+   "front": "What is JavaScript's role in the browser?",
+   "back": "A programming language that adds behavior to pages. It also runs on servers through Node.js.",
+   "example": "document.querySelector(\"button\").onclick = () => alert(\"hi\");",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:134",
+   "front": "What is the DOM?",
+   "back": "The browser's tree representation of an HTML document, which JavaScript can read and change.",
+   "example": "document.getElementById(\"title\").textContent = \"Hello\";",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:135",
+   "front": "What do the main HTTP methods mean?",
+   "back": "GET reads, POST creates, PUT replaces, PATCH partially updates and DELETE removes a resource.",
+   "example": "DELETE /users/7 HTTP/1.1",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:136",
+   "front": "Which HTTP methods are idempotent?",
+   "back": "GET, PUT, DELETE, HEAD and OPTIONS: repeating them leaves the same server state. POST is not idempotent.",
+   "example": "PUT /users/7 HTTP/1.1",
+   "note": "Category: Web Development & APIs | Safe methods (GET, HEAD, OPTIONS) do not modify state at all."
+  },
+  {
+   "key": "tech-dev-essentials:137",
+   "front": "What is a REST API?",
+   "back": "An API style where resources have URLs and are manipulated with standard HTTP methods, with stateless requests.",
+   "example": "GET /api/users/7/orders",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:138",
+   "front": "What is JSON and its syntax rules?",
+   "back": "A lightweight text data format with objects, arrays, strings, numbers, booleans and null. Keys need double quotes.",
+   "example": "{\"id\": 7, \"active\": true, \"tags\": [\"a\"]}",
+   "note": "Category: Web Development & APIs | No comments or trailing commas."
+  },
+  {
+   "key": "tech-dev-essentials:139",
+   "front": "What are the steps of the request-response cycle?",
+   "back": "Client resolves DNS, connects, sends a request. Server routes and processes it, returns status, headers and body. Client renders.",
+   "example": "GET /api/users/7 HTTP/1.1\nHost: example.com",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:140",
+   "front": "What do HTTP status code ranges mean?",
+   "back": "2xx success, 3xx redirection, 4xx client error, 5xx server error.",
+   "example": "200 OK, 201 Created, 404 Not Found, 500 Internal Server Error",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:141",
+   "front": "Authentication versus authorization?",
+   "back": "Authentication verifies who you are. Authorization decides what you are allowed to do.",
+   "example": "Login = authentication. 403 on /admin = authorization.",
+   "note": "Category: Web Development & APIs | 401 usually means not authenticated; 403 means not permitted."
+  },
+  {
+   "key": "tech-dev-essentials:142",
+   "front": "What is a JWT?",
+   "back": "A signed token with header, payload and signature. The server can verify it without a session lookup.",
+   "example": "Authorization: Bearer eyJhbGciOi...",
+   "note": "Category: Web Development & APIs | Payload is Base64URL-encoded, not encrypted, so keep secrets out."
+  },
+  {
+   "key": "tech-dev-essentials:143",
+   "front": "What is a cookie?",
+   "back": "A small piece of data the server asks the browser to store and send back with later requests to that site.",
+   "example": "Set-Cookie: sid=abc123; HttpOnly; Secure; SameSite=Lax",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:144",
+   "front": "What is a web session?",
+   "back": "Server-side state for one user, found through a session ID usually kept in a cookie.",
+   "example": "Cookie: sid=abc123  ->  server looks up the user",
+   "note": "Category: Web Development & APIs | Sessions are stateful; JWTs are typically stateless."
+  },
+  {
+   "key": "tech-dev-essentials:145",
+   "front": "What is CORS?",
+   "back": "A browser rule blocking cross-origin requests unless the server allows them through response headers.",
+   "example": "Access-Control-Allow-Origin: https://app.example.com",
+   "note": "Category: Web Development & APIs | Enforced by browsers, not servers. Non-simple requests trigger an OPTIONS preflight."
+  },
+  {
+   "key": "tech-dev-essentials:146",
+   "front": "What is middleware in a web framework?",
+   "back": "A function that runs between the request and the final handler. It can inspect or change the request, or stop it.",
+   "example": "app.use((req, res, next) => {\n  console.log(req.method, req.url);\n  next();\n});",
+   "note": "Category: Web Development & APIs | Typical uses: logging, authentication, body parsing."
+  },
+  {
+   "key": "tech-dev-essentials:147",
+   "front": "Frontend versus backend?",
+   "back": "The frontend runs in the user's browser and handles interface. The backend runs on the server and handles logic, data and security.",
+   "example": null,
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:148",
+   "front": "What is client-server architecture?",
+   "back": "Clients send requests and servers listen, process and respond. One server can serve many clients.",
+   "example": null,
+   "note": "Category: Web Development & APIs | Typical web stack: browser, web server, database."
+  },
+  {
+   "key": "tech-dev-essentials:149",
+   "front": "What are WebSockets for?",
+   "back": "A persistent two-way connection started by an HTTP upgrade. The server can push data without the client polling.",
+   "example": "const ws = new WebSocket(\"wss://example.com/chat\");\nws.onmessage = (e) => console.log(e.data);",
+   "note": "Category: Web Development & APIs | Used in chat, live dashboards and games."
+  },
+  {
+   "key": "tech-dev-essentials:150",
+   "front": "How do you request JSON with fetch()?",
+   "back": "fetch returns a Promise of a Response. Check res.ok, then await res.json() to parse. fetch does not reject on 404 or 500.",
+   "example": "async function load() {\n  const res = await fetch(\"/api/users/7\");\n  if (!res.ok) throw new Error(res.status);\n  return res.json();\n}",
+   "note": "Category: Web Development & APIs"
+  },
+  {
+   "key": "tech-dev-essentials:151",
+   "front": "What is a Git repository?",
+   "back": "A project directory plus a hidden .git folder holding the full history. Remote repositories live on servers like GitHub.",
+   "example": "git init",
+   "note": "Category: Git & GitHub"
+  },
+  {
+   "key": "tech-dev-essentials:152",
+   "front": "What is a Git commit?",
+   "back": "A snapshot of staged changes with a message, author and pointer to its parent commit.",
+   "example": "git add app.py\ngit commit -m \"Add login form\"",
+   "note": "Category: Git & GitHub"
+  },
+  {
+   "key": "tech-dev-essentials:153",
+   "front": "What is a Git branch?",
+   "back": "A lightweight movable pointer to a commit that lets you develop work in isolation.",
+   "example": "git switch -c feature/login",
+   "note": "Category: Git & GitHub"
+  },
+  {
+   "key": "tech-dev-essentials:154",
+   "front": "What does git merge do?",
+   "back": "It combines another branch's history into the current branch, often creating a merge commit.",
+   "example": "git switch main\ngit merge feature/login",
+   "note": "Category: Git & GitHub"
+  },
+  {
+   "key": "tech-dev-essentials:155",
+   "front": "Git merge versus rebase?",
+   "back": "Merge preserves history and adds a merge commit. Rebase replays your commits on a new base for linear history, rewriting them.",
+   "example": "git switch feature\ngit rebase main",
+   "note": "Category: Git & GitHub | Never rebase commits that others already pulled."
+  },
+  {
+   "key": "tech-dev-essentials:156",
+   "front": "What does git pull do?",
+   "back": "It fetches new commits from the remote and integrates them into your current branch.",
+   "example": "git pull origin main",
+   "note": "Category: Git & GitHub | git fetch only downloads without integrating."
+  },
+  {
+   "key": "tech-dev-essentials:157",
+   "front": "What does git push do?",
+   "back": "It uploads your local commits to a remote branch.",
+   "example": "git push -u origin feature/login",
+   "note": "Category: Git & GitHub | -u sets the upstream so later pushes need no arguments."
+  },
+  {
+   "key": "tech-dev-essentials:158",
+   "front": "What does git clone do?",
+   "back": "It copies a remote repository, with its full history, to your machine and sets up origin.",
+   "example": "git clone https://github.com/user/repo.git",
+   "note": "Category: Git & GitHub"
+  },
+  {
+   "key": "tech-dev-essentials:159",
+   "front": "What is a pull request?",
+   "back": "A GitHub proposal to merge one branch into another, enabling review, discussion and automated checks first.",
+   "example": "gh pr create --title \"Add login\" --body \"Closes #12\"",
+   "note": "Category: Git & GitHub | gh is the GitHub command-line tool."
+  },
+  {
+   "key": "tech-dev-essentials:160",
+   "front": "What is a merge conflict and how do you resolve it?",
+   "back": "Both branches changed the same lines. Git adds markers; edit the file, remove them, then git add and commit.",
+   "example": "<<<<<<< HEAD\ntimeout = 30\n=======\ntimeout = 60\n>>>>>>> feature",
+   "note": "Category: Git & GitHub | After editing: git add file, then git commit."
+  },
+  {
+   "key": "tech-dev-essentials:161",
+   "front": "AI versus machine learning?",
+   "back": "AI is the broad goal of machines performing tasks that need intelligence. ML is a subset where models learn patterns from data.",
+   "example": "model.fit(X_train, y_train)  # learns from data",
+   "note": "Category: AI & Machine Learning | Deep learning is a subset of ML."
+  },
+  {
+   "key": "tech-dev-essentials:162",
+   "front": "What is supervised learning?",
+   "back": "Learning from labeled examples (inputs with known outputs) to predict outputs for new inputs.",
+   "example": "from sklearn.linear_model import LogisticRegression\nclf = LogisticRegression().fit(X, y)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:163",
+   "front": "What is unsupervised learning?",
+   "back": "Finding structure in unlabeled data, such as groups or lower-dimensional representations.",
+   "example": "from sklearn.decomposition import PCA\nX2 = PCA(n_components=2).fit_transform(X)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:164",
+   "front": "What is a classification task?",
+   "back": "Predicting a discrete category, such as spam or not spam, or which digit an image shows.",
+   "example": "clf.predict([[5.1, 3.5]])  # e.g. ['setosa']",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:165",
+   "front": "What is a regression task?",
+   "back": "Predicting a continuous number, such as a house price or temperature.",
+   "example": "from sklearn.linear_model import LinearRegression\nreg = LinearRegression().fit(X, y)",
+   "note": "Category: AI & Machine Learning | Logistic regression is actually a classifier."
+  },
+  {
+   "key": "tech-dev-essentials:166",
+   "front": "What is clustering?",
+   "back": "An unsupervised task that groups similar items without labels, as in customer segmentation.",
+   "example": "from sklearn.cluster import KMeans\nlabels = KMeans(n_clusters=3).fit_predict(X)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:167",
+   "front": "Training data versus testing data?",
+   "back": "Training data is used to fit the model's parameters. Testing data, unseen during training, measures how well it generalizes.",
+   "example": null,
+   "note": "Category: AI & Machine Learning | Never tune the model on the test set."
+  },
+  {
+   "key": "tech-dev-essentials:168",
+   "front": "What is overfitting and how do you reduce it?",
+   "back": "The model memorizes training noise: high training accuracy, poor test accuracy. Use more data, regularization, simpler models or early stopping.",
+   "example": null,
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:169",
+   "front": "What is underfitting?",
+   "back": "The model is too simple to capture the pattern, so it performs poorly on both training and test data.",
+   "example": null,
+   "note": "Category: AI & Machine Learning | Fix with more features, a more complex model or less regularization."
+  },
+  {
+   "key": "tech-dev-essentials:170",
+   "front": "What is feature engineering?",
+   "back": "Creating or transforming input variables so the model can learn patterns more easily.",
+   "example": "df[\"age_group\"] = pd.cut(df[\"age\"], [0, 18, 60, 120])",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:171",
+   "front": "What is normalization (min-max scaling)?",
+   "back": "Rescales values to a fixed range, usually 0 to 1, using (x - min) / (max - min).",
+   "example": "from sklearn.preprocessing import MinMaxScaler\nX_scaled = MinMaxScaler().fit_transform(X)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:172",
+   "front": "What is standardization in ML?",
+   "back": "Rescales values to mean 0 and standard deviation 1 using (x - mean) / std.",
+   "example": "from sklearn.preprocessing import StandardScaler\nscaler = StandardScaler().fit(X_train)",
+   "note": "Category: AI & Machine Learning | Fit scalers on training data only to avoid data leakage."
+  },
+  {
+   "key": "tech-dev-essentials:173",
+   "front": "How do you do a train-test split in scikit-learn?",
+   "back": "train_test_split holds out part of the data for evaluation. Set random_state for reproducibility and stratify for class balance.",
+   "example": "from sklearn.model_selection import train_test_split\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:174",
+   "front": "What is k-fold cross-validation?",
+   "back": "Split data into k folds, train on k-1 and validate on the remaining one in rotation, then average the scores.",
+   "example": "from sklearn.model_selection import cross_val_score\nscores = cross_val_score(model, X, y, cv=5)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:175",
+   "front": "What does a confusion matrix show?",
+   "back": "A table of actual versus predicted classes, counting true positives, false positives, false negatives and true negatives.",
+   "example": "from sklearn.metrics import confusion_matrix\nconfusion_matrix(y_true, y_pred)",
+   "note": "Category: AI & Machine Learning | In scikit-learn rows are actual and columns are predicted."
+  },
+  {
+   "key": "tech-dev-essentials:176",
+   "front": "What is precision in classification?",
+   "back": "TP / (TP + FP): of the items predicted positive, the fraction that are truly positive.",
+   "example": "from sklearn.metrics import precision_score\nprecision_score(y_true, y_pred)",
+   "note": "Category: AI & Machine Learning | Prioritize when false positives are costly, such as spam filtering."
+  },
+  {
+   "key": "tech-dev-essentials:177",
+   "front": "What is recall in classification?",
+   "back": "TP / (TP + FN): of all truly positive items, the fraction the model found.",
+   "example": "from sklearn.metrics import recall_score\nrecall_score(y_true, y_pred)",
+   "note": "Category: AI & Machine Learning | Prioritize when missing positives is costly, such as disease screening."
+  },
+  {
+   "key": "tech-dev-essentials:178",
+   "front": "What is a neural network?",
+   "back": "Layers of connected neurons computing weighted sums plus nonlinear activations, with weights learned through backpropagation.",
+   "example": "import torch.nn as nn\nnet = nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 1))",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:179",
+   "front": "How does gradient descent update weights?",
+   "back": "It repeatedly moves parameters opposite to the loss gradient, scaled by the learning rate.",
+   "example": "w = w - lr * grad",
+   "note": "Category: AI & Machine Learning | Too high a learning rate diverges; too low is slow."
+  },
+  {
+   "key": "tech-dev-essentials:180",
+   "front": "What is regularization in machine learning?",
+   "back": "A penalty on large weights that discourages complex models and reduces overfitting. L1 can zero out weights; L2 shrinks them.",
+   "example": "from sklearn.linear_model import Ridge\nmodel = Ridge(alpha=1.0)",
+   "note": "Category: AI & Machine Learning"
+  },
+  {
+   "key": "tech-dev-essentials:181",
+   "front": "What is encapsulation?",
+   "back": "Bundling data with the methods that use it and hiding internal state behind a controlled public interface.",
+   "example": "class Account:\n    def __init__(self):\n        self._balance = 0\n\n    def deposit(self, amt):\n        if amt > 0:\n            self._balance += amt",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:182",
+   "front": "What is abstraction in OOP?",
+   "back": "Exposing only essential behavior and hiding implementation details, often through abstract classes or interfaces.",
+   "example": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:183",
+   "front": "What is inheritance in OOP?",
+   "back": "A subclass reuses and extends a parent class's members, modeling an is-a relationship.",
+   "example": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass",
+   "note": "Category: Software Engineering & OOP | Prefer composition when the relationship is not truly is-a."
+  },
+  {
+   "key": "tech-dev-essentials:184",
+   "front": "What is polymorphism?",
+   "back": "Different objects respond to the same method call in their own way, so code can work with a shared interface.",
+   "example": "class Cat:\n    def speak(self):\n        return \"meow\"\n\nclass Dog:\n    def speak(self):\n        return \"woof\"\n\nfor a in (Cat(), Dog()):\n    print(a.speak())",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:185",
+   "front": "What do the SOLID principles stand for?",
+   "back": "Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion.",
+   "example": null,
+   "note": "Category: Software Engineering & OOP | Five guidelines for maintainable object-oriented design."
+  },
+  {
+   "key": "tech-dev-essentials:186",
+   "front": "What does the DRY principle mean?",
+   "back": "Don't Repeat Yourself: each piece of knowledge should live in one place, so a change is made once.",
+   "example": "def with_tax(price, rate=0.18):\n    return price * (1 + rate)",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:187",
+   "front": "What does the KISS principle mean?",
+   "back": "Keep It Simple: prefer the simplest design that solves the problem, since simple code is easier to read and debug.",
+   "example": "is_even = n % 2 == 0  # no need for a ten-line helper",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:188",
+   "front": "What are design patterns?",
+   "back": "Named, reusable solutions to recurring design problems, such as Singleton, Factory, Observer and Strategy.",
+   "example": "def make_shape(kind):\n    return {\"circle\": Circle, \"square\": Square}[kind]()",
+   "note": "Category: Software Engineering & OOP | A pattern is a template for a solution, not a library."
+  },
+  {
+   "key": "tech-dev-essentials:189",
+   "front": "What are the parts of MVC?",
+   "back": "Model holds data and business logic, View renders the interface, Controller handles input and coordinates the other two.",
+   "example": "Request -> Controller -> Model -> View -> Response",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:190",
+   "front": "What are the phases of the SDLC?",
+   "back": "Requirements, design, implementation, testing, deployment and maintenance.",
+   "example": null,
+   "note": "Category: Software Engineering & OOP | Waterfall runs them sequentially; Agile repeats them in short cycles."
+  },
+  {
+   "key": "tech-dev-essentials:191",
+   "front": "What is Agile software development?",
+   "back": "Iterative delivery in short cycles with continuous customer feedback and the flexibility to change plans.",
+   "example": null,
+   "note": "Category: Software Engineering & OOP | Values working software and responding to change over rigid plans."
+  },
+  {
+   "key": "tech-dev-essentials:192",
+   "front": "What is Scrum?",
+   "back": "An Agile framework using fixed sprints, roles (Product Owner, Scrum Master, Developers) and events: planning, daily standup, review, retrospective.",
+   "example": null,
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:193",
+   "front": "What is a unit test?",
+   "back": "An automated, fast test of one small piece of code (function or method) in isolation.",
+   "example": "def add(a, b):\n    return a + b\n\ndef test_add():\n    assert add(2, 3) == 5",
+   "note": "Category: Software Engineering & OOP | Use mocks or fakes to isolate external dependencies."
+  },
+  {
+   "key": "tech-dev-essentials:194",
+   "front": "What is integration testing?",
+   "back": "Testing that several components work together correctly, such as an API with its database.",
+   "example": "def test_create_user_saves_to_db(client, db):\n    client.post(\"/users\", json={\"name\": \"Ana\"})\n    assert db.count(\"users\") == 1",
+   "note": "Category: Software Engineering & OOP | Slower than unit tests but catches wiring errors."
+  },
+  {
+   "key": "tech-dev-essentials:195",
+   "front": "What is a systematic debugging process?",
+   "back": "Reproduce the bug, isolate where it happens, form a hypothesis, fix it, then verify and add a regression test.",
+   "example": null,
+   "note": "Category: Software Engineering & OOP | Change one thing at a time and read the error message first."
+  },
+  {
+   "key": "tech-dev-essentials:196",
+   "front": "What is the purpose of code review?",
+   "back": "Peers inspect changes before merging to catch bugs, share knowledge and keep code quality and style consistent.",
+   "example": null,
+   "note": "Category: Software Engineering & OOP | Check correctness, tests, readability and security."
+  },
+  {
+   "key": "tech-dev-essentials:197",
+   "front": "What do CI and CD mean?",
+   "back": "Continuous Integration automatically builds and tests every change. Continuous Delivery or Deployment automatically ships passing builds.",
+   "example": "on: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pytest",
+   "note": "Category: Software Engineering & OOP | Example is a GitHub Actions workflow."
+  },
+  {
+   "key": "tech-dev-essentials:198",
+   "front": "What is refactoring?",
+   "back": "Restructuring code to improve readability or design without changing its external behavior, backed by tests.",
+   "example": "# before\ntotal = price * qty * 1.18\n# after\ntotal = with_tax(price * qty)",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:199",
+   "front": "What is dependency injection?",
+   "back": "Passing an object's dependencies in from outside instead of creating them inside, which eases testing and swapping.",
+   "example": "class Notifier:\n    def __init__(self, sender):\n        self.sender = sender\n\nn = Notifier(FakeSender())  # inject a fake in tests",
+   "note": "Category: Software Engineering & OOP"
+  },
+  {
+   "key": "tech-dev-essentials:200",
+   "front": "What is software architecture?",
+   "back": "The high-level structure of a system: its components, their responsibilities and how they communicate.",
+   "example": "UI -> API -> service layer -> database",
+   "note": "Category: Software Engineering & OOP | Styles include layered, monolith, microservices and event-driven."
+  }
+ ]
+}
