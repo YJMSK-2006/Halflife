@@ -1,188 +1,249 @@
-# Halflife
+<div align="center">
 
-A free spaced-repetition flashcard app with two schedulers. Classic is SM-2,
-the formula most flashcard apps have used since the 1980s. Halflife is a
-trained model: half-life regression (Settles and Meeder, ACL 2016) fitted to
-13 million Duolingo learning traces, which predicts how fast each memory
-decays and brings a card back when recall is about to drop below your target.
+# ◐ Halflife
 
-Classic is the default. The model only takes over once it beats the formula
-on this app's own reviews, and that test happens in public: a monthly job
-retrains on opt-in logs and opens a pull request when the new weights win.
-The reason it has to earn it is the main finding of the project: the Duolingo
-traces carry almost no spacing signal, so a model trained on them alone
-schedules cautiously and costs more reviews than SM-2 for the same retention.
+### Remember what matters. Review at the right time.
 
-Live at https://halflifecards.vercel.app. Start without an account; keep your
-progress with a username when you want it on another device.
+A free, privacy-conscious spaced-repetition flashcard app powered by two scheduling approaches: **Classic SM-2** and **Half-Life Regression**.
+
+[**Open Halflife Cards**](https://halflife-cards.vercel.app)
+
+</div>
 
 <p align="center">
-  <img src="docs/review.png" width="380" alt="The review screen: a cream card on a navy mat showing the German word gut, its answer, an example sentence, and Forgot and Remembered buttons">
+  <img src="docs/dashboard.png" width="820" alt="Halflife Cards dashboard with Tech and Dev Essentials and German A1 flashcard decks">
 </p>
 
-## Results
+---
 
-Held-out learners the model never saw, on the reviews where scheduling
-matters: a gap of at least one day since the last review (581,943 rows).
+## What is Halflife?
 
-| model | MAE on recall | log-loss | AUC |
+Halflife is a spaced-repetition flashcard application designed to help you retain knowledge over time. Instead of asking you to repeatedly study everything, it schedules reviews around how memory fades.
+
+It includes two schedulers:
+
+- **Classic (SM-2):** the established spaced-repetition algorithm used by many flashcard applications.
+- **Half-Life Regression (HLR):** a trained model based on the approach described by Settles and Meeder (ACL 2016). It estimates memory decay and predicts when a card should be reviewed.
+
+Classic is the default scheduler. HLR is evaluated against the app's own review data and is only promoted when it demonstrates better performance.
+
+## Highlights
+
+| Feature | What it does |
+|---|---|
+| Guest mode | Start studying immediately without creating an account |
+| Username accounts | Keep your progress across devices without providing an email address |
+| Recovery code | Recover account access with a one-time code provided at sign-up |
+| Two schedulers | Use SM-2 or compare it with Half-Life Regression |
+| Review insights | See scheduler comparisons and the reasoning behind review dates |
+| Starter decks | Begin with German A1 or Tech & Dev Essentials |
+| CSV support | Import and export individual decks |
+| Account export | Export your account data as JSON |
+| Privacy controls | Opt out of sharing review logs used for model improvement |
+| Account limits | Up to 50 decks and 20,000 cards per account |
+
+## How the scheduling works
+
+Memory becomes less reliable as time passes. Spaced repetition uses that idea to bring a flashcard back before you are likely to forget it.
+
+**SM-2** adjusts the next review interval based on how you grade a card.
+
+**Half-Life Regression** estimates how quickly a memory decays using review history and card-level information. The model is based on the research paper *A Trainable Spaced Repetition Model for Language Learning* by Settles and Meeder.
+
+The app keeps SM-2 as the default because the current HLR model, trained on Duolingo learning traces, predicts recall more accurately but does not rank cards well enough to reduce review workload in the project's simulation. The model must earn promotion through evaluation on this app's own opt-in review data.
+
+## Model evaluation
+
+The reported evaluation uses held-out learners and focuses on reviews with at least one day between reviews (581,943 rows).
+
+| Model | MAE on recall | Log-loss | AUC |
 |---|---:|---:|---:|
 | Leitner | 0.364 | 1.226 | 0.536 |
 | SM-2 | 0.314 | 0.964 | 0.537 |
-| logistic regression | 0.177 | 0.325 | 0.605 |
-| half-life regression | 0.190 | 0.427 | 0.537 |
+| Logistic regression | 0.177 | 0.325 | 0.605 |
+| Half-Life Regression | 0.190 | 0.427 | 0.537 |
 
-The model predicts recall far better than either rule but ranks a learner's
-cards no better than they do, which is what a scheduler needs. In a 90-day
-simulation against a latent memory none of them can see, tuned so each
-reaches 90% realized retention, SM-2 costs 86 reviews a day and the model
-153. Hence the default. `ml/REPORT.md` has every number, the calibration
-tables, the ablations and the seed; `ml/reports/` will hold each promoted
-retrain.
+In a 90-day simulation tuned to 90% realized retention, SM-2 required 86 reviews per day, compared with 153 for the current HLR model. This is why SM-2 remains the default.
 
-## The app
+For methodology, calibration tables, ablations, and reproducibility details, see [`ml/REPORT.md`](ml/REPORT.md).
 
-Next.js 16 on Vercel, Neon Postgres through Drizzle, Better Auth for
-accounts. Nothing else runs at request time.
+## Technology
 
-- Start as a guest with one tap. A guest who does nothing for 90 days is
-  deleted by a daily cron.
-- Keep it with a username and password. No email is collected or sent;
-  a 25-character recovery code shown once at sign-up is the only way back
-  in without the password, and every reset issues a fresh one.
-- Every grade records what both schedulers would have done, so Stats can
-  compare them on your own reviews, and a Why-this-date panel shows the
-  numbers behind every card's date.
-- Decks import and export as CSV; the whole account exports as one JSON
-  file; deletion is one transaction. Caps of 50 decks and 20,000 cards
-  per account keep the free tier honest.
-- Rate limits per IP and per username on sign-in and recovery.
+- **Application:** Next.js 16, React, TypeScript
+- **Database:** Neon Postgres
+- **Database access:** Drizzle ORM
+- **Authentication:** Better Auth
+- **Model API:** FastAPI and NumPy
+- **Machine learning:** Python training and evaluation pipeline
+- **Testing:** Vitest, Pytest, Playwright, and axe
+- **Deployment:** Vercel
 
-## Layout
+## Project structure
 
-```
-app/             Next.js App Router pages, route handlers, the cron
-components/      client components: review session, forms, charts
-lib/             schedulers (hlr.ts reads the weights, sm2.ts is Classic), auth, queries, actions
-api/             FastAPI service, NumPy inference, deployed as a Vercel Python function
-model/           the shipped weights, versioned JSON, plus the parity fixtures
-ml/              training pipeline: download, features, baselines, train, evaluate, export, retrain
-content/         the starter decks (German A1, Tech & Dev Essentials) and the scripts that build them
-drizzle/         SQL migrations
-e2e/             Playwright smoke and axe tests
-.github/         CI, the monthly retrain workflow, the version 2 gate
+```text
+app/             Next.js App Router pages, route handlers, and cron endpoint
+components/      Interactive UI components
+lib/             Authentication, database queries, actions, and schedulers
+api/             FastAPI prediction and scheduling endpoints
+model/           Versioned model weights and parity fixtures
+ml/              Data, training, evaluation, export, and retraining pipeline
+content/         Starter deck data and deck-generation scripts
+drizzle/         Database schema migrations
+e2e/             Playwright end-to-end and accessibility tests
+.github/         CI and scheduled model-retraining workflows
 ```
 
-## The service
+## Run locally
 
-`api/index.py` serves `/api/py/predict`, `/api/py/schedule`, `/api/py/model` and
-`/api/py/health`. It loads the newest `model/weights.v<N>.json` at import time
-and computes in NumPy. Vercel builds it as a Python function; `api/_inference.py`
-starts with an underscore so Vercel does not build it as a second function.
-The app calls it with a 1.5 second budget and falls back to the TypeScript
-port in `lib/scheduler/hlr.ts`, which computes the same numbers.
+### Requirements
 
-## Run it locally
+- Node.js 20+
+- Python 3.12
+- [uv](https://docs.astral.sh/uv/)
+- A Neon Postgres database
 
-Needs Node 20+, Python 3.12 and [uv](https://docs.astral.sh/uv/).
+### 1. Clone and install
 
-```
-cp .env.example .env.local          # a Neon connection string and a secret
+```bash
+git clone https://github.com/YJMSK-2006/Halflife.git
+cd Halflife
 npm install
+```
+
+### 2. Configure environment variables
+
+Create `.env.local` from `.env.example` and provide your own values:
+
+```env
+DATABASE_URL=
+BETTER_AUTH_SECRET=
+CRON_SECRET=
+BETTER_AUTH_URL=http://localhost:3000
+```
+
+Keep `.env.local` private. Never commit real credentials or secrets.
+
+### 3. Set up the database
+
+```bash
 npm run db:migrate
-cd ml && uv sync && cd ..            # the environment the Python function runs in
-ml/.venv/bin/uvicorn api.index:app --port 8000
-npm run dev                          # rewrites /api/py/* to port 8000
 ```
 
-## Checks
+### 4. Set up the Python environment
 
-```
-npm run typecheck && npm run lint && npm test
-cd ml && uv run ruff check . ../api && uv run pytest
-npx playwright install chromium && npm run e2e
-```
-
-CI runs the first two on every push. The Playwright suite drives a real dev
-server against the database in `.env.local` with the Python function pointed
-at a dead port, so every prediction goes through the fallback: guest to
-review to sign-up to recovery, plus an axe pass on every screen at desktop
-and phone widths.
-
-## Parity
-
-The Python function, the training code and the TypeScript fallback must
-agree. `ml/export.py` writes `model/parity_fixtures.json` from the shipped
-weights, and `ml/tests/test_export.py`, `ml/tests/test_api.py` and
-`lib/scheduler/hlr.test.ts` assert the same half-life, recall and next
-interval to six decimal places.
-
-## How to train
-
-```
+```bash
 cd ml
-uv run python -m data.download          # 379 MB from Harvard Dataverse, checksum verified
+uv sync
+cd ..
+```
+
+### 5. Start the Python API
+
+On macOS/Linux:
+
+```bash
+ml/.venv/bin/uvicorn api.index:app --port 8000
+```
+
+On Windows PowerShell:
+
+```powershell
+ml\.venv\Scripts\uvicorn.exe api.index:app --port 8000
+```
+
+### 6. Start the Next.js app
+
+In another terminal:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Quality checks
+
+Run the application checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+```
+
+Run the Python checks:
+
+```bash
+cd ml
+uv run ruff check . ../api
+uv run pytest
+```
+
+Run the browser tests:
+
+```bash
+npx playwright install chromium
+npm run e2e
+```
+
+The Playwright suite exercises the application against the configured database and verifies the TypeScript scheduling fallback.
+
+## Model training and retraining
+
+The training pipeline downloads the research dataset, trains the model, evaluates it, and exports versioned weights and parity fixtures.
+
+```bash
+cd ml
+uv run python -m data.download
 uv run python -m train configs/hlr_v1.yaml --name v1
-uv run python -m evaluate --hlr runs/v1  # writes ml/REPORT.md and the figures
+uv run python -m evaluate --hlr runs/v1
 uv run python -m export runs/v1 --version 1
 ```
 
-The split holds out learners, not rows, and the config records the seed.
+A scheduled workflow can retrain using review logs from users who have opted in to sharing. The training pipeline uses review statistics and a hashed user identifier; it does not collect card text. A candidate model is evaluated before a pull request is opened. Production weights change only after the pull request is reviewed and merged.
 
-## How the model is promoted
+## API endpoints
 
-`ml/retrain.py` pulls every review from users who have not opted out of
-sharing logs: the counts seen and remembered, the gap, the response time, the
-outcome, a hashed user id and the card's shared key. Never card text. It
-fine-tunes the global weights from the shipped file, learns a per-card term
-for each card key, and scores the candidate and the current model on a
-held-out slice: by user when there are five or more opted-in users, otherwise
-each user's latest reviews.
+The Python service exposes:
 
-`.github/workflows/retrain.yml` runs it on the first of every month, or by
-hand. If held-out log-loss improves, the workflow writes
-`model/weights.v<N+1>.json` and new parity fixtures, points
-`lib/scheduler/weights.ts` at the new file, runs the parity tests, and opens a
-pull request whose body is the run's report. If not, it only writes the report
-to the job summary. Nothing reaches production without a merged pull request.
-Making the model the default scheduler is a one-line change in such a pull
-request.
+| Endpoint | Purpose |
+|---|---|
+| `/api/py/predict` | Predict recall-related model outputs |
+| `/api/py/schedule` | Calculate a model-based review schedule |
+| `/api/py/model` | Return model information |
+| `/api/py/health` | Health check |
 
-## Version 2
+The app gives the Python service a 1.5-second budget and falls back to the TypeScript HLR implementation if the service is unavailable.
 
-Version 1 sees only counts. A small sequence model over a card's last reviews
-could tell "wrong, right, right" from "right, right, wrong", but there is
-nothing to train it on yet. The retrain job counts shared spaced reviews and
-opens an issue at 50,000; the gates it must pass are in
-`.github/version-2-issue.md`.
+## Privacy and data
 
-## If something breaks
+- Guest accounts that remain inactive for 90 days are removed by a daily cron.
+- Usernames and passwords are used for accounts; the app does not collect or send email.
+- A recovery code is shown once at sign-up. Store it somewhere safe.
+- Review-log sharing for model improvement is opt-in.
+- Review-log training data excludes card text.
+- Users can export account data as JSON and decks as CSV.
 
-Vercel keeps every deployment. To roll back, open the project on Vercel,
-pick the last good deployment under Deployments, and choose Promote to
-Production; the previous build is live within a minute and nothing needs
-rebuilding. To roll forward, push a fix to `main`; CI runs first.
+## Research and acknowledgements
 
-The database is Neon. Its point-in-time restore can rewind the branch to any
-moment inside the retention window, from the Neon console under Restore.
-Every user can also export their account as one JSON file from the account
-page, and every deck as CSV, so a learner's data never depends on either.
+The Half-Life Regression approach is based on:
 
-Secrets the app needs on Vercel: `DATABASE_URL`, `BETTER_AUTH_SECRET`,
-`CRON_SECRET`. The daily purge cron logs a `200` under Cron Jobs when the
-secret is set; a `401` there means it is missing.
+> Settles, B. and Meeder, B. (2016). *A Trainable Spaced Repetition Model for Language Learning.* ACL 2016, pp. 1848–1858.
 
-## Licence
+- [Research paper](https://doi.org/10.18653/v1/P16-1174)
+- [Duolingo learning dataset](https://doi.org/10.7910/DVN/N8XJME) — CC BY-NC 4.0
+- [Reference implementation](https://github.com/duolingo/halflife-regression) — MIT
 
-Code is MIT. The trained weights derive from CC BY-NC 4.0 data and stay
-non-commercial; the German A1 starter deck is CC BY-SA 4.0 and the Tech & Dev
-Essentials deck is MIT. See LICENSE.
+The German A1 starter deck is based on FrequencyWords (OpenSubtitles), licensed under CC BY-SA 4.0. The Tech & Dev Essentials deck is MIT licensed.
 
-## Attribution
+See [`LICENSE`](LICENSE) and the About page for project credits and licence details.
 
-Model and training data: Settles, B. and Meeder, B. (2016). A Trainable Spaced
-Repetition Model for Language Learning. ACL 2016, pages 1848 to 1858.
-Paper: https://doi.org/10.18653/v1/P16-1174. Data: https://doi.org/10.7910/DVN/N8XJME,
-CC BY-NC 4.0. Reference code: https://github.com/duolingo/halflife-regression, MIT.
-German A1 starter deck: FrequencyWords (OpenSubtitles), CC BY-SA 4.0.
-This project is non-commercial.
+---
+
+<div align="center">
+
+**Learn a little. Remember a lot.**
+
+[Open Halflife Cards](https://halflife-cards.vercel.app)
+
+</div>
