@@ -51,6 +51,10 @@ async function moveUserData(fromUserId: string, toUserId: string): Promise<void>
 export const auth = betterAuth({
   appName: "Halflife",
   baseURL: baseURL(),
+  trustedOrigins: [
+    "https://halflife-cards.vercel.app",
+    "http://localhost:3000",
+  ],
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
